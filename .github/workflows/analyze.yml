@@ -1,0 +1,90 @@
+name: Analyze
+
+on:
+  pull_request:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  format:
+    name: clang-format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install clang-format
+        run: sudo apt-get update && sudo apt-get install -y clang-format
+
+      - name: Check formatting
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          files=()
+          while IFS= read -r -d '' file; do
+            files+=("$file")
+          done < <(git ls-files -z -- '*.cpp' '*.hpp' '*.cc' '*.hh' '*.cxx' '*.hxx')
+
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No C++ files found to check."
+            exit 0
+          fi
+
+          if [ -f .clang-format ]; then
+            clang-format --dry-run --Werror -style=file "${files[@]}"
+          else
+            clang-format --dry-run --Werror "${files[@]}"
+          fi
+
+  lint:
+    name: clang-tidy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install clang-tidy
+        run: sudo apt-get update && sudo apt-get install -y clang-tidy
+
+      - name: Build project for compile database
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          target: Android64
+
+      - name: Locate compile commands
+        id: compile-db
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          db_path="$(find "$GITHUB_WORKSPACE" -path '*/compile_commands.json' -not -path '*/_deps/*' | head -n 1)"
+
+          if [ -z "$db_path" ]; then
+            echo "Unable to find compile_commands.json after build."
+            exit 1
+          fi
+
+          echo "path=$db_path" >> "$GITHUB_OUTPUT"
+
+      - name: Run clang-tidy
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          files=()
+          while IFS= read -r -d '' file; do
+            files+=("$file")
+          done < <(git ls-files -z -- '*.cpp' '*.cc' '*.cxx')
+
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No C++ source files found to lint."
+            exit 0
+          fi
+
+          clang-tidy \
+            -p "$(dirname "${{ steps.compile-db.outputs.path }}")" \
+            --header-filter='^(.*/)?src/' \
+            --warnings-as-errors='*' \
+            "${files[@]}"

@@ -1,10 +1,5 @@
-## Auto-Download Sounds
+## Animated Coin Collect
 
-If you're someone who is tired of clicking that pesky download button, then this mod is the solution for your super-niche problem!
+Newly collected coins will show up in rewards when you finish a level!
 
-There are two modes you can choose from:
-
-- Download sounds when you press play on a level (default behavior)
-- Download sounds when you view a level's information page
-
-Regardless of which mode you choose, all sounds will automatically be downloaded before you start playing every level - unless they are no longer available for download.
+This works for both secret coins (RobTop levels) and user coins (online levels). Customizable settings are available to toggle each of these animations.

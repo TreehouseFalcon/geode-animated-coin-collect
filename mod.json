@@ -1,55 +1,44 @@
 {
-	"geode": "5.0.0",
+	"geode": "5.4.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
 		"ios": "2.2081",
 		"android": "2.2081"
 	},
-	"id": "treehousefalcon.auto-download-sounds",
-	"name": "Auto Download Sounds",
-	"developer": "TreehouseFalcon",
-	"version": "v1.0.1",
-	"description": "Automatically downloads sound assets for you",
-	"tags": [
-		"online",
-		"enhancement",
-		"music",
-		"utility"
+	"id": "treehousefalcon.animated-coin-collect",
+	"name": "Animated Coin Collect",
+	"developers": [
+		"TreehouseFalcon",
+		"Zilko"
 	],
+	"version": "v0.0.1",
+	"description": "Collections are animated like stars and orbs!",
+	"tags": [],
+	"resources": {
+		"sprites": [
+			"resources/*.png"
+		]
+	},
 	"links": {
-		"source": "https://github.com/TreehouseFalcon/geode-auto-download-sounds"
+		"source": "https://github.com/TreehouseFalcon/geode-animated-coin-collect"
 	},
 	"issues": {
 		"info": "Report issues via GitHub Issues",
-		"url": "https://github.com/TreehouseFalcon/geode-auto-download-sounds/issues"
+		"url": "https://github.com/TreehouseFalcon/geode-animated-coin-collect/issues"
 	},
 	"settings": {
-		"download-sounds-when": {
-			"name": "Download sounds when",
-			"description": "When should level sounds be downloaded?",
-			"type": "string",
-			"one-of": [
-				"Level played",
-				"Level viewed",
-				"Never (disabled)"
-			],
-			"default": "Level played"
-		},
-		"play-when-download-finished": {
-			"name": "Play level after sounds download",
-			"description": "Should the game wait until sounds download to <cg>start</c> the level?\n<cy>You must click play for this to happen.</c>",
+		"show-secret-coin-animations": {
+			"name": "Show secret coin animations",
 			"type": "bool",
+			"description": "Should Robtop's gold secret coin animations be shown?",
 			"default": true
 		},
-		"auto-accept-newgrounds-policy": {
-			"name": "Auto accept Newgrounds policy",
-			"description": "Automatically accept the <cj>Newgrounds</c> song usage terms of service. <cy>If you would like to review these terms first, leave this disabled.</c>",
+		"show-user-coin-animations": {
+			"name": "Show user coin animations",
 			"type": "bool",
-			"default": false
+			"description": "Should silver user coin animations be shown?",
+			"default": true
 		}
-	},
-	"dependencies": {
-		"geode.node-ids": ">=v1.20.0"
 	}
 }
